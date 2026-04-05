@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon ATS | Seller Launch Services</title>
+  <meta name="description" content="Professional Amazon seller account launch support website for Amazon ATS." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #10192b;
+      --card: rgba(255,255,255,0.06);
+      --card-2: rgba(255,255,255,0.08);
+      --text: #f8fafc;
+      --muted: #b7c3d9;
+      --line: rgba(255,255,255,0.12);
+      --gold: #f59e0b;
+      --gold-2: #ffbf47;
+      --green: #25d366;
+      --shadow: 0 24px 60px rgba(0,0,0,0.35);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(245,158,11,.16), transparent 25%),
+        radial-gradient(circle at 90% 20%, rgba(255,191,71,.08), transparent 18%),
+        linear-gradient(180deg, #09101c, #0b1220 45%, #09101c 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,16,28,.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(245,158,11,.25);
+      flex: 0 0 auto;
+    }
+    .brand strong { display: block; font-size: 18px; }
+    .brand span { display: block; font-size: 12px; color: var(--muted); }
+    .menu {
+      display: flex;
+      gap: 26px;
+      color: #dde7f7;
+      font-size: 15px;
+    }
+    .menu a:hover { color: var(--gold-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: .18s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111827;
+      box-shadow: 0 14px 30px rgba(245,158,11,.22);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.05);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .btn-whatsapp {
+      background: var(--green);
+      color: white;
+      box-shadow: 0 14px 30px rgba(37,211,102,.22);
+    }
+
+    .hero {
+      padding: 84px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(245,158,11,.12);
+      color: #ffd287;
+      border: 1px solid rgba(245,158,11,.18);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(40px, 6vw, 66px);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 640px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 28px 0 18px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badges span {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      color: #d6e1f2;
+      font-size: 14px;
+    }
+
+    .hero-card {
+      padding: 24px;
+      border-radius: 28px;
+    }
+    .hero-panel-top {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18);
+    }
+    .hero-card h3 {
+      margin: 0;
+      font-size: 30px;
+    }
+    .hero-card .sub { margin: 6px 0 0; color: var(--muted); }
+    .stats {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .stat strong { display: block; font-size: 22px; color: #ffd287; }
+    .stat span { display: block; margin-top: 6px; color: #e5edf8; }
+    .contact-chip {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245,158,11,.14), rgba(255,191,71,.08));
+      border: 1px solid rgba(245,158,11,.16);
+    }
+    .contact-chip small { color: var(--muted); display: block; }
+    .contact-chip strong { display: block; font-size: 24px; margin-top: 6px; }
+
+    .strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+      padding: 18px 0;
+      text-align: center;
+      font-weight: 600;
+      color: #d9e4f5;
+    }
+
+    .section { padding: 82px 0; }
+    .section.alt { background: rgba(255,255,255,.02); }
+    .heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+    .heading h2 {
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.1;
+    }
+    .heading p { margin: 0; color: var(--muted); }
+
+    .cards, .steps, .testimonials {
+      display: grid;
+      gap: 20px;
+    }
+    .cards { grid-template-columns: repeat(4,1fr); }
+    .steps { grid-template-columns: repeat(4,1fr); }
+    .testimonials { grid-template-columns: repeat(3,1fr); }
+    .card, .step, .testimonial, .contact-card, .form, .faq-item, .cta-wrap {
+      border-radius: 24px;
+    }
+    .card, .step, .testimonial {
+      padding: 26px;
+    }
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: rgba(245,158,11,.12);
+      border: 1px solid rgba(245,158,11,.18);
+      color: #ffd287;
+      font-weight: 800;
+    }
+    .card h3, .step h3, .testimonial h3 { margin: 0 0 10px; }
+    .card p, .step p, .testimonial p { margin: 0; color: var(--muted); }
+
+    .step .num {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      background: rgba(245,158,11,.12);
+      color: #ffd287;
+      border: 1px solid rgba(245,158,11,.18);
+      font-weight: 800;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .split h2 {
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.08;
+    }
+    .split p { color: var(--muted); }
+    .list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .list div {
+      position: relative;
+      padding-left: 28px;
+      font-weight: 600;
+      color: #dbe6f7;
+    }
+    .list div::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold-2);
+      font-weight: 800;
+    }
+    .panel {
+      padding: 14px;
+      border-radius: 28px;
+    }
+    .panel-row {
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .panel-row + .panel-row { margin-top: 12px; }
+    .panel-row strong { display: block; font-size: 18px; }
+    .panel-row span { display: block; margin-top: 6px; color: var(--muted); }
+
+    .testimonial small { color: #ffd287; display: block; margin-top: 14px; }
+
+    .faq {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    .faq-item {
+      padding: 0 22px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-weight: 700;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    .cta {
+      padding: 20px 0 20px;
+    }
+    .cta-wrap {
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .cta-wrap h2 { margin: 14px 0 10px; font-size: clamp(30px, 4vw, 44px); }
+    .cta-wrap p { margin: 0; color: var(--muted); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .contact-card, .form { padding: 24px; }
+    .info {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .info-box {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .info-box strong { display: block; font-size: 14px; color: #d0daea; }
+    .info-box span, .info-box a { display: block; margin-top: 5px; font-size: 18px; font-weight: 700; }
+
+    .form h3 { margin: 0 0 6px; font-size: 28px; }
+    .form p { margin: 0 0 18px; color: var(--muted); }
+    .form input, .form textarea {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+    .form input::placeholder, .form textarea::placeholder { color: #8ea2bc; }
+    .form input:focus, .form textarea:focus {
+      border-color: rgba(255,191,71,.5);
+      box-shadow: 0 0 0 4px rgba(245,158,11,.1);
+    }
+    .full { width: 100%; }
+
+    .footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .footer-wrap { display: grid; gap: 12px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand .logo { width: 44px; height: 44px; }
+    .footer-brand p, .footer-note { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 110;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 14px 28px rgba(37,211,102,.3);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .cards, .steps, .split, .contact-grid, .testimonials, .strip-grid, .stats, .cta-wrap {
+        grid-template-columns: 1fr;
+      }
+      .cta-wrap { align-items: start; }
+    }
+    @media (max-width: 760px) {
+      .menu { display: none; }
+      .hero { padding-top: 56px; }
+      .section { padding: 64px 0; }
+      .whatsapp-float { left: 14px; right: 14px; bottom: 14px; text-align: center; }
+      h1 { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="whatsapp-float" href="https://wa.me/917644070444?text=Hello%20Amazon%20ATS%2C%20I%20want%20help%20for%20Amazon%20seller%20account%20launch." target="_blank" rel="noopener">WhatsApp Now</a>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <div class="logo">
+          <svg viewBox="0 0 512 512" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+            <rect width="512" height="512" rx="120" fill="#111827"/>
+            <rect x="54" y="54" width="404" height="404" rx="96" fill="url(#g)"/>
+            <path d="M256 118L350 368H300L282 314H230L212 368H162L256 118ZM255 201L241 244L227 286H283L269 244L255 201Z" fill="#111827"/>
+            <path d="M151 388C214 425 304 423 364 378" stroke="#111827" stroke-width="24" stroke-linecap="round"/>
+            <circle cx="372" cy="369" r="14" fill="#111827"/>
+            <defs>
+              <linearGradient id="g" x1="94" y1="90" x2="424" y2="430" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFB347"/>
+                <stop offset="1" stop-color="#FF8A00"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <strong>Amazon ATS</strong>
+          <span>Seller Launch Services</span>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#contact">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Professional Amazon Seller Support</span>
+          <h1>Make Your Seller Brand Look Professional From Day One</h1>
+          <p>
+            Amazon ATS helps new and growing sellers with account launch guidance, onboarding support,
+            listing assistance, and direct WhatsApp communication through a clean, premium website presence.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/917644070444?text=Hello%20Amazon%20ATS%2C%20I%20want%20help%20for%20Amazon%20seller%20account%20launch." target="_blank" rel="noopener">Contact on WhatsApp</a>
+            <a class="btn btn-secondary" href="#services">Explore Services</a>
+          </div>
+          <div class="badges">
+            <span>Premium Design</span>
+            <span>Fast Response</span>
+            <span>Hindi / English Support</span>
+          </div>
+        </div>
+
+        <div class="hero-card glass">
+          <div class="hero-panel-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <h3>Amazon ATS</h3>
+          <p class="sub">Helping sellers start smarter on Amazon.</p>
+          <div class="stats">
+            <div class="stat"><strong>01</strong><span>Seller Launch Guidance</span></div>
+            <div class="stat"><strong>02</strong><span>Document Support</span></div>
+            <div class="stat"><strong>03</strong><span>Listing Assistance</span></div>
+            <div class="stat"><strong>04</strong><span>Direct Contact Help</span></div>
+          </div>
+          <div class="contact-chip">
+            <small>Direct WhatsApp</small>
+            <strong>+91 7644070444</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="container strip-grid">
+        <div>Professional Logo Design</div>
+        <div>Beautiful Contact Section</div>
+        <div>Mobile-Friendly Layout</div>
+      </div>
+    </section>
+
+    <section class="section alt" id="services">
+      <div class="container">
+        <div class="heading">
+          <span class="tag">Our Services</span>
+          <h2>Services Designed For New Amazon Sellers</h2>
+          <p>Simple, polished, and business-focused presentation for people who want to start selling online.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card glass">
+            <div class="icon">A</div>
+            <h3>Seller Account Launch</h3>
+            <p>Guidance for starting your Amazon seller journey with the right setup approach.</p>
+          </article>
+          <article class="card glass">
+            <div class="icon">D</div>
+            <h3>Document Guidance</h3>
+            <p>Support in understanding required documents and the onboarding process.</p>
+          </article>
+          <article class="card glass">
+            <div class="icon">L</div>
+            <h3>Listing Assistance</h3>
+            <p>Initial direction for product listing so your business can move ahead with clarity.</p>
+          </article>
+          <article class="card glass">
+            <div class="icon">S</div>
+            <h3>Seller Support</h3>
+            <p>Helpful communication and practical guidance for beginners and growing sellers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container split">
+        <div>
+          <span class="tag">Why Choose Amazon ATS</span>
+          <h2>A Clean, Trustworthy and Professional Brand Presence</h2>
+          <p>
+            A professional website creates trust before any conversation starts. This design is focused on
+            lead generation, clear communication, and a premium first impression.
+          </p>
+          <div class="list">
+            <div>Strong business presentation</div>
+            <div>Beautiful contact section</div>
+            <div>Professional logo included</div>
+            <div>Mobile-friendly website layout</div>
+          </div>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-row"><strong>Professional Look</strong><span>Modern premium layout with balanced spacing and elegant colors.</span></div>
+          <div class="panel-row"><strong>Lead Ready</strong><span>Contact buttons, WhatsApp CTA, and enquiry section already placed.</span></div>
+          <div class="panel-row"><strong>Brand Identity</strong><span>Custom logo design included for Amazon ATS branding.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="process">
+      <div class="container">
+        <div class="heading">
+          <span class="tag">Working Process</span>
+          <h2>How We Help You Start</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step glass"><div class="num">01</div><h3>Contact Us</h3><p>Reach out through WhatsApp or the contact section.</p></article>
+          <article class="step glass"><div class="num">02</div><h3>Share Details</h3><p>Tell us about your business and what kind of support you need.</p></article>
+          <article class="step glass"><div class="num">03</div><h3>Get Guidance</h3><p>Receive clear step-by-step assistance for seller account launch.</p></article>
+          <article class="step glass"><div class="num">04</div><h3>Move Forward</h3><p>Start building your Amazon selling journey with more clarity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="heading">
+          <span class="tag">Testimonials</span>
+          <h2>Designed To Build Trust</h2>
+          <p>Use these sections to make your business look more established and professional.</p>
+        </div>
+        <div class="testimonials">
+          <article class="testimonial glass"><h3>Clear Guidance</h3><p>"Very easy to understand process and smooth communication."</p><small>— Demo Client</small></article>
+          <article class="testimonial glass"><h3>Fast Response</h3><p>"WhatsApp support feels direct and practical for new sellers."</p><small>— Demo Client</small></article>
+          <article class="testimonial glass"><h3>Professional Feel</h3><p>"The presentation makes the service look trustworthy and premium."</p><small>— Demo Client</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="container">
+        <div class="heading">
+          <span class="tag">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq">
+          <details class="faq-item glass" open>
+            <summary>Who is this website for?</summary>
+            <p>This website is designed for Amazon ATS to attract new sellers who need onboarding and launch support.</p>
+          </details>
+          <details class="faq-item glass">
+            <summary>How do visitors contact us?</summary>
+            <p>Every main section routes users toward WhatsApp and the contact form for easy conversion.</p>
+          </details>
+          <details class="faq-item glass">
+            <summary>Is the website mobile friendly?</summary>
+            <p>Yes. The layout adapts for phone, tablet, and desktop screens.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-wrap glass">
+        <div>
+          <span class="tag">Let’s Build Your Business Presence</span>
+          <h2>Need Amazon Seller Launch Support?</h2>
+          <p>Talk directly with Amazon ATS and start the conversation today.</p>
+        </div>
+        <a class="btn btn-whatsapp" href="https://wa.me/917644070444?text=Hello%20Amazon%20ATS%2C%20I%20want%20help%20for%20Amazon%20seller%20account%20launch." target="_blank" rel="noopener">Start Now</a>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card glass">
+          <span class="tag">Contact Us</span>
+          <h2 style="margin:14px 0 10px;font-size:clamp(30px,4vw,46px);line-height:1.08;">Get In Touch With Amazon ATS</h2>
+          <p style="color:var(--muted);margin:0;">For enquiries, support, or business discussion, contact us directly. This section is designed to look clean, premium, and trustworthy.</p>
+          <div class="info">
+            <div class="info-box"><strong>Business Name</strong><span>Amazon ATS</span></div>
+            <div class="info-box"><strong>WhatsApp Number</strong><a href="https://wa.me/917644070444" target="_blank" rel="noopener">+91 7644070444</a></div>
+            <div class="info-box"><strong>Language Support</strong><span>Hindi / English / Mix</span></div>
+          </div>
+        </div>
+
+        <form class="form glass" id="leadForm">
+          <h3>Send Your Enquiry</h3>
+          <p>Fill the form and your message will open directly in WhatsApp.</p>
+          <input type="text" id="name" placeholder="Your Name" required />
+          <input type="tel" id="phone" placeholder="Mobile Number" required />
+          <input type="text" id="business" placeholder="Business / Product Type" />
+          <textarea id="message" rows="5" placeholder="Write your message"></textarea>
+          <button type="submit" class="btn btn-primary full">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg viewBox="0 0 512 512" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="512" height="512" rx="120" fill="#111827"/>
+            <rect x="54" y="54" width="404" height="404" rx="96" fill="url(#g2)"/>
+            <path d="M256 118L350 368H300L282 314H230L212 368H162L256 118ZM255 201L241 244L227 286H283L269 244L255 201Z" fill="#111827"/>
+            <path d="M151 388C214 425 304 423 364 378" stroke="#111827" stroke-width="24" stroke-linecap="round"/>
+            <circle cx="372" cy="369" r="14" fill="#111827"/>
+            <defs>
+              <linearGradient id="g2" x1="94" y1="90" x2="424" y2="430" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFB347"/>
+                <stop offset="1" stop-color="#FF8A00"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <strong>Amazon ATS</strong>
+          <p>Amazon seller support website</p>
+        </div>
+      </div>
+      <p class="footer-note">Disclaimer: Amazon ATS is presented as an independent service brand for seller support and guidance.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const business = document.getElementById('business').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const text =
+        'Hello Amazon ATS,%0A%0A' +
+        'I want support for Amazon seller account launch.%0A%0A' +
+        'Name: ' + encodeURIComponent(name) + '%0A' +
+        'Phone: ' + encodeURIComponent(phone) + '%0A' +
+        'Business/Product Type: ' + encodeURIComponent(business || 'Not provided') + '%0A' +
+        'Message: ' + encodeURIComponent(message || 'Not provided');
+      window.open('https://wa.me/917644070444?text=' + text, '_blank');
+    });
+  </script>
+</body>
+</html>
